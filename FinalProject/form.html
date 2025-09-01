@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<link rel="stylesheet" href="form.css">
+<script src="form.js" defer></script>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="home-btn">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <button class="cancel-btn" id="cancel-btn">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Book Your Appointment</h2>
+            <p>Schedule your visit with us - Quality healthcare when you need it</p>
+        </header>
+        
+        <div class="form-container">
+            <form id="appointment-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstname">First Name</label>
+                        <input type="text" id="firstname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastname">Last Name</label>
+                        <input type="text" id="lastname" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select Gender</option>
+                            <option value="female">Female</option>
+                            <option value="male">Male</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="doctor">Preferred Doctor</label>
+                    <select id="doctor" required>
+                        <option value="">Select Doctor</option>
+                        <option value="dr-sarah">Dr. Sarah Johnson</option>
+                        <option value="dr-mark">Dr. Mark Smith</option>
+                        <option value="dr-amira">Dr. Amira Khaled</option>
+                        <option value="dr-john">Dr. John Miller</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <select id="time" required>
+                            <option value="">Select Time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reason">Reason for Visit</label>
+                    <textarea id="reason" rows="3" placeholder="Please describe your symptoms or reason for appointment"></textarea>
+                </div>
+                
+                <div class="btn-container">
+                    <button type="button" class="btn-submit" id="submit-btn">Submit Request</button>
+                    <button type="button" class="btn-cancel" id="cancel-form-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Popup -->
+    <div class="popup" id="confirmation-popup">
+        <div class="popup-content">
+            <div class="popup-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Confirm Appointment Request</h2>
+            <p>Are you sure you want to submit this appointment request?</p>
+            <div class="popup-buttons">
+                <button class="popup-btn popup-cancel" id="popup-cancel-btn">Cancel</button>
+                <button class="popup-btn popup-confirm" id="popup-confirm-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="popup" id="success-popup">
+        <div class="popup-content">
+            <div class="popup-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Appointment Request Submitted!</h2>
+            <p>Thank you for booking with our Medical Center.</p>
+            <p>We have sent a confirmation email to <strong id="confirm-email"></strong>.</p>
+            <p>Our staff will contact you within 24 hours to confirm your appointment.</p>
+            <div class="popup-buttons">
+                <button class="popup-btn popup-confirm" id="success-ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancellation Popup -->
+    <div class="popup" id="cancellation-popup">
+        <div class="popup-content">
+            <div class="popup-icon error">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <h2>Cancel Appointment</h2>
+            <p>Are you sure you want to cancel this appointment request?</p>
+            <p>All entered information will be lost.</p>
+            <div class="popup-buttons">
+                <button class="popup-btn popup-cancel" id="cancellation-cancel-btn">Go Back</button>
+                <button class="popup-btn popup-close" id="cancellation-confirm-btn">Cancel Request</button>
+            </div>
+        </div>
+    </div>
+
+    
+</body>
+</html>
